@@ -1,3 +1,6 @@
+$vmNameparameter = "syspreptagtest1"
+$vm = Get-AzVm -ResourceGroupName 'Test' -Name $vmNameparameter
+ 
  $scriptContent = @"
 # ErrorAction
 $ErrorActionPreference = 'Stop'
@@ -35,7 +38,7 @@ while($true) {
 
 Write-Output '>>> Sysprep complete ...'
 Write-Log 'Shutting down.'
-  Invoke-ExternalCommand shutdown /s /t 00 /d p:2:4 /f
+  Invoke-Command shutdown /s /t 00 /d p:2:4 /f
 }
 catch {
   Write-LogError
